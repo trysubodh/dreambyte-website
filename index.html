@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamByte – Decode Your Dreams</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Orbitron', sans-serif;
+      background: linear-gradient(180deg, #0a0014, #1a0033, #000);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 70px;
+      background: rgba(20, 0, 40, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .sidebar a {
+      color: #fff;
+      margin: 20px 0;
+      text-decoration: none;
+      font-size: 24px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      color: #00ffff;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    /* Top Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 70px;
+      right: 0;
+      height: 60px;
+      background: rgba(10, 0, 20, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      font-size: 18px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .navbar a:hover {
+      color: #00ffff;
+      text-shadow: 0 0 8px #ff00ff;
+    }
+
+    /* Main Section */
+    .hero {
+      flex: 1;
+      padding: 120px 80px;
+      background: url('https://img.freepik.com/premium-photo/futuristic-cityscape-with-neon-lights-towering-skyscrapers-showcasing-cyberpunk-aesthetic-misty-urban-environment-night_1099133-42562.jpg') no-repeat center/cover;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+
+    .content {
+      position: relative;
+      max-width: 600px;
+      z-index: 2;
+    }
+
+    .headline {
+      font-size: 3.5rem;
+      color: #fff;
+      text-transform: uppercase;
+      text-shadow: 0 0 15px #ff00ff, 0 0 30px #00ffff;
+      animation: glitch 2s infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 0 red, -2px 0 blue; }
+      20% { text-shadow: -2px 0 lime, 2px 0 magenta; }
+      40% { text-shadow: 2px 2px cyan, -2px -2px pink; }
+      60% { text-shadow: 3px -2px #ff00ff, -3px 2px #00ffff; }
+      100% { text-shadow: 0 0 15px #ff00ff, 0 0 30px #00ffff; }
+    }
+
+    .tagline {
+      margin: 20px 0;
+      font-size: 1.2rem;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    .cta {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #ff00ff;
+      color: #fff;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      text-transform: uppercase;
+      animation: buttonGlow 2s infinite alternate;
+    }
+
+    @keyframes buttonGlow {
+      from { box-shadow: 0 0 10px #ff00ff; }
+      to { box-shadow: 0 0 20px #00ffff; }
+    }
+
+    .cta:hover {
+      background: #00ffff;
+      color: #000;
+    }
+
+    /* Floating hologram effect */
+    .hologram {
+      position: absolute;
+      right: 10%;
+      bottom: 5%;
+      width: 220px;
+      height: 400px;
+      background: linear-gradient(180deg, rgba(255,0,255,0.6), rgba(0,255,255,0.1));
+      border-radius: 20px;
+      animation: float 4s ease-in-out infinite alternate;
+      z-index: 2;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); }
+      to { transform: translateY(-20px); }
+    }
+
+    /* Inner content slider */
+    .holo-content {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: scrollContent 8s infinite;
+    }
+
+    @keyframes scrollContent {
+      0%, 20% { transform: translateY(0); }
+      25%, 45% { transform: translateY(-100%); }
+      50%, 70% { transform: translateY(-200%); }
+      75%, 100% { transform: translateY(0); }
+    }
+
+    .holo-slide {
+      width: 100%;
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .holo-slide h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: #00ffff;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    .holo-slide p {
+      font-size: 0.9rem;
+      color: #eee;
+    }
+
+    .neon {
+      color: #ff00ff;
+      text-shadow: 0 0 8px #00ffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="#">🏠</a>
+    <a href="#">🎉</a>
+    <a href="#">📞</a>
+    <a href="#">ℹ️</a>
+    <a href="#">💎</a>
+  </div>
+
+  <!-- Top Navbar -->
+  <div class="navbar">
+    <a href="#">Accommodation</a>
+    <a href="#">Workshops</a>
+    <a href="#">Competitions</a>
+  </div>
+
+  <!-- Main Hero -->
+  <section class="hero">
+    <div class="content">
+      <h1 class="headline">DreamByte</h1>
+      <p class="tagline">AI that records, decodes & brings your dreams to life.<br>
+      Experience the future of imagination with cutting-edge neural AI.</p>
+      <a href="#" class="cta">Join the Beta</a>
+    </div>
+
+    <!-- Hologram Card with Auto Scroll -->
+    <div class="hologram">
+      <div class="holo-content">
+        <!-- Slide 1 -->
+        <div class="holo-slide">
+          <h3>🌀 Dream Feed</h3>
+          <p>“You were flying over neon-lit skyscrapers…”</p>
+          <p>“A mysterious portal appeared in the city…”</p>
+        </div>
+        <!-- Slide 2 -->
+        <div class="holo-slide">
+          <h3>📊 Beta Stats</h3>
+          <p>Users Registered: <span class="neon">12,489</span></p>
+          <p>Dreams Decoded: <span class="neon">7,352</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
